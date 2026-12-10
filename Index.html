@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://tailwindcss.com"></script>
+
+  <!-- React & Babel via CDN -->
+  <script crossorigin src="https://unpkg.com"></script>
+  <script crossorigin src="https://unpkg.com"></script>
+  <script src="https://unpkg.com"></script>
+
+  <style>
+    :root {
+      --td176b92ada598f8f: #7d81fc;
+      --td851cd75a8793667: #26288c;
+      --tc58f4bf5a9869b3e: #1d1f71;
+      --t3a480c2f814ef19c: #fbfee6;
+      --t77e217518bcd986b: #8abb03;
+      --tc5e0863356bf5767: #5c7e00;
+      --t7a2234c5eadde886: #fb99c9;
+      --td340014d093b0821: #c62273;
+      --tf8c80baf678711b8: #891c52;
+      --t2986df03ecf88759: #ffd7ca;
+      --te0c856964146535b: #bd3d19;
+      --tf630d2cff7da8057: #882712;
+      --tf69032263d26c015: #eabfff;
+      --ta5930fb3c4c7209c: #7406ac;
+      --t1f1729a8e756e8bf: #52077a;
+      --t53c1a9d86136aded: #ff8099;
+      --t8533f30445e4a126: #c30027;
+      --tc2512a21369bd447: #7f0119;
+      --t5088a11581fecd14: #d3ffec;
+      --t331d13276596b01e: #00ad65;
+      --t42381e7a43d9caf4: #00673c;
+      --t7f4f2c6d54836ce0: #0000000D;
+      --t7d8b8e5ee291aec0: #FFFFFF1A;
+      --t4726c68ef6d7b08f: #deffde;
+      --tf0a0d1154827847f: #ffeacf;
+      --t3e41d7b17b187f69: #fff;
+      --tff65993384bb4560: #c8c9f9;
+      --te2867b13d771d055: #a4a6ff;
+      --t933d7922f3158dc5: #8689fc;
+      --te033683f077b72fe: #575bfe;
+      --t264e2c9cb87891f9: #3b3fff;
+      --t206f3fa2e01af22d: #2c2ea7;
+      --t34f46f0f2c13d328: #202275;
+      --t854c79338d8ca8a7: #c30027;
+      --t20480717de80f555: #0000001A;
+      --t2d807bb79e75606d: #065fd4;
+      --t617db776af0de196: #0556bf;
+      --tb628117fc164ad87: #3ea6ff;
+      --td545df04e2c659d7: #c30027;
+      --t53991d599b1488f5: #f57;
+      --t4d4f132f4712716a: #007a65;
+      --t93a9a9c8ff5bfbfc: #333;
+      --tb315d8832c2ef6ef: #181818;
+      --te9b0b5b330fb2a7b: #606060;
+      --t5355e7dcd3a33a2f: #FFFFFFF2;
+      --tf8fd38cbdab81862: #FFFFFF4D;
+      --tc54fd20dab7048eb: #FFFFFF99;
+      --t25a42c37f53e50e0: #FFFFFFBF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Roboto', 'YouTube Noto', Arial, sans-serif;
+      font-size: 10px;
+      line-height: normal;
+      font-weight: 400;
+      background-color: #FFFFFF;
+      color: #0F0F0F;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Typography Exact Scales */
+    .yt-h1 {
+      font-size: 14px;
+      font-weight: 500;
+      color: #0f0f0f;
+    }
+
+    .yt-h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #0f0f0f;
+    }
+
+    .yt-h3 {
+      font-size: 11.7px;
+      font-weight: 700;
+      color: #000000;
+    }
+
+    .yt-title-video {
+      font-size: 13.97px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #0F0F0F;
+    }
+
+    .yt-meta-video {
+      font-size: 11.99px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: #606060;
+    }
+
+    .yt-nav-text {
+      font-size: 10px;
+      font-weight: 400;
+      color: #0F0F0F;
+    }
+
+    .yt-chip-text {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .yt-duration-badge {
+      font-family: 'Roboto', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    /* Measured Component CSS */
+    .button-primary {
+      background: #F8F8F8;
+      color: #0F0F0F;
+      border: 1px solid #D3D3D3;
+      border-radius: 0px 40px 40px 0px;
+      font-size: 13.3333px;
+      font-weight: 400;
+      padding: 0px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .button-primary:hover {
+      background: #F0F0F0;
+      box-shadow: #00000029 0px 2px 5px 0px;
+    }
+
+    .button-signin {
+      background: transparent;
+      color: #065FD4;
+      border-radius: 20px;
+      padding: 0px 15px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid #00000033;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .button-signin:hover {
+      background: #def1ff;
+      border-color: transparent;
+    }
+
+    .yt-card {
+      background: transparent;
+      color: #000000;
+      border-radius: 12px;
+      font-size: 10px;
+      transition: box-shadow 0.22s ease, transform 0.22s ease;
+    }
+    .yt-card:hover {
+      box-shadow: #00000033 0px 8px 23px 0px;
+    }
+
+    .yt-input {
+      background: transparent;
+      color: #0F0F0F;
+      padding: 1px 0px;
+      font-size: 16px;
+      font-family: 'Roboto', Arial, sans-serif;
+      border: none;
+      outline: none;
+      width: 100%;
+    }
+
+    .yt-search-box {
+      border: 1px solid #D3D3D3;
+      border-right: none;
+      border-radius: 40px 0px 0px 40px;
+      box-shadow: #EEEEEE 0px 1px 2px 0px inset;
+      background: #FFFFFF;
+      height: 40px;
+      padding: 0 4px 0 16px;
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+    .yt-search-box:focus-within {
+      border-color: #065fd4;
+      box-shadow: inset 0 1px 2px #00000029;
+    }
+
+    /* Glassmorphism Header & Chips Bar */
+    .yt-glass-header {
+      background: var(--t5355e7dcd3a33a2f);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Hero Gradient Accent Banner (Matches custom properties aesthetic) */
+    .yt-hero-ambient {
+      background: linear-gradient(
+        135deg,
+        rgba(125, 129, 252, 0.08) 0%,
+        rgba(234, 191, 255, 0.08) 35%,
+        rgba(211, 255, 236, 0.12) 70%,
+        rgba(255, 255, 255, 0.95) 100%
+      );
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #00000033;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #606060;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Named Keyframe Animations from Reference */
+    @keyframes correct-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    @keyframes incorrect-shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popover-fade-in {
+      from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes popover-fade-out {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    }
+    @keyframes keyFrameScaleUp {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes keyFrameScaleDown {
+      from { transform: scale(1.02); opacity: 1; }
+      to { transform: scale(0.98); opacity: 0; }
+    }
+    @keyframes keyFrameFadeInOpacity {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .anim-fade-in {
+      animation: fade-in 0.25s ease forwards;
+    }
+    .anim-popover-in {
+      animation: popover-fade-in 0.18s cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .anim-scale-up {
+      animation: keyFrameScaleUp 0.22s ease forwards;
+    }
+    .anim-pulse {
+      animation: correct-pulse 0.3s ease;
+    }
+    .anim-shake {
+      animation: incorrect-shake 0.25s ease;
+    }
+
+    /* Skip Navigation Accessibility Button */
+    .skip-nav-btn {
+      position: fixed;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      background: #FFFFFF;
+      color: #0F0F0F;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid #00000033;
+      box-shadow: #00000033 0px 3px 6px 0px;
+      transition: top 0.15s ease;
+    }
+    .skip-nav-btn:focus {
+      top: 10px;
+      outline: 2px solid #065FD4;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useMemo, useRef, useEffect } = React;
+
+    // Live YouTube Videos Dataset (December 2026 Trending & Current Videos)
+    const CURRENT_YOUTUBE_VIDEOS = [
+      {
+        id: "avengers-doomsday-final",
+        youtubeId: "TcMBFSGVi1c",
+        title: "Avengers: Doomsday | Final Trailer | In Theaters December 18",
+        channel: "Marvel Entertainment",
+        verified: true,
+        views: "94.8M views",
+        uploaded: "15 days ago",
+        duration: "3:16",
+        category: "Movies & TV",
+        avatarColor: "#c30027",
+        avatarInitial: "M",
+        badge: "#1 ON TRENDING",
+        thumbGradient: "linear-gradient(135deg, #1d1f71 0%, #c30027 55%, #181818 100%)",
+        thumbImage: "https://unsplash.com",
